@@ -1,0 +1,12 @@
+LDA 4001H      ; Load lower byte of the 16-bit number
+MOV B, A       ; Move to register B
+LDA 4003H      ; Load higher byte of the 16-bit number
+RLC             ; Rotate left through carry (shift left)
+ADC B          ; Add lower byte with carry
+STA 4005H      ; Store lower result
+LDA 4002H      ; Load higher byte of the 16-bit number
+MOV C, A       ; Move to register C
+RLC             ; Rotate left through carry (shift left)
+ADC C          ; Add higher byte with carry
+STA 4006H      ; Store higher result
+HLT             ; Halt execution

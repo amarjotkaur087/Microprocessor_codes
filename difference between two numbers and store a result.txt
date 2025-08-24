@@ -1,0 +1,6 @@
+LDA 8830H      ; Load first number (Minuend)
+MOV B, A       ; Copy Minuend to register B
+LDA 8831H      ; Load second number (Subtrahend)
+SUB B          ; A = A - B (Subtract Minuend - Subtrahend)
+STA 8832H      ; Store result at memory location 8832H
+HLT             ; Halt execution

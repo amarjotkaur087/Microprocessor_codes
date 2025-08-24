@@ -1,0 +1,12 @@
+1's and 2's Complement of 16-bit number
+LHLD 8000H
+MOV A,H
+CMA
+MOV H,A
+MOV A,L
+CMA
+MOV L,A
+SHLD 8050H
+INX H
+SHLD 8052H
+Hlt

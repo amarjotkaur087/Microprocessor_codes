@@ -1,0 +1,21 @@
+LXI H, 4000H   ; Point to multiplicand
+MOV A, M       ; Load multiplicand
+MOV E, A       ; Save multiplicand in E
+INX H          ; Move to multiplier
+MOV B, M       ; Load multiplier into B
+MVI C, 00H     ; C = result LSB
+MVI D, 00H     ; D = result MSB (carry)
+NEXT: 
+MOV A, C       ; Load current result LSB
+ADD E          ; Add multiplicand to result
+MOV C, A       ; Store new LSB
+JNC SKIP       ; Check for carry
+INR D          ; Increment MSB on carry
+SKIP: 
+DCR B          ; Decrement multiplier
+JNZ NEXT       ; Repeat until multiplier is zero
+LXI H, 4002H   ; Point to result storage
+MOV M, C       ; Store LSB at 4002H
+INX H          ; Move to next address
+MOV M, D       ; Store MSB at 4003H
+HLT             ; Halt execution

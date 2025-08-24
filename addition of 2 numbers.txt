@@ -1,0 +1,11 @@
+addition of 2 numbers
+
+LXI H,3000H
+MOV A,M
+INX H;3001H
+MOV B,M
+ADD B
+INX H;3002H
+MOV M,A
+
+Hlt

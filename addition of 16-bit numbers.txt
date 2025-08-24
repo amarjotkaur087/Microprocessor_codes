@@ -1,0 +1,14 @@
+#Addition of 16-bit numbers
+
+LDA 4000H
+MOV B,A
+LDA 4002H
+ADD B
+STA 4004H
+
+LDA 4001H
+MOV C,A
+LDA 4003H
+ADC C
+STA 4005H
+Hlt

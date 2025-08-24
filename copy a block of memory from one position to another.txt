@@ -1,0 +1,11 @@
+LXI H, 8820H   ; Load starting address of source into HL
+LXI D, 8840H   ; Load starting address of destination into DE
+MVI C, 20H     ; Set counter for 32 bytes (example size)
+COPY: 
+MOV A, M       ; Move data from memory to accumulator
+MOV M, A       ; Move data from accumulator to destination
+INX H          ; Increment source address
+INX D          ; Increment destination address
+DCR C          ; Decrement counter
+JNZ COPY       ; Repeat until counter is zero
+HLT             ; Halt execution

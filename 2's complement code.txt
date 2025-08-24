@@ -1,0 +1,9 @@
+2's complement code
+
+LXI H,2000H
+MOV A,M
+CMA 
+INR A
+INX H
+MOV M,A
+Hlt
